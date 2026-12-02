@@ -33,13 +33,12 @@ test("resolves the old long encoded book URL", () => {
   const oldRouteSegment = encodeURIComponent(bookUrl);
 
   // Next.js decodes the single catch-all segment before exposing the query.
-  expect(resolveBookUrl([decodeURIComponent(oldRouteSegment)], catalogUrl)).toBe(
-    bookUrl
-  );
+  expect(
+    resolveBookUrl([decodeURIComponent(oldRouteSegment)], catalogUrl)
+  ).toBe(bookUrl);
 });
 
 test("resolves legacy URI work URLs with path segments", () => {
   const bookUrl = `${catalogUrl}/works/URI/https://example.com/book`;
   expect(resolveBookUrl([bookUrl], catalogUrl)).toBe(bookUrl);
 });
-
