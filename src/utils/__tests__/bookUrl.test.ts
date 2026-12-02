@@ -1,6 +1,26 @@
-import { resolveBookUrl } from "../bookUrl";
+import getShortBookIdentifier, { resolveBookUrl } from "../bookUrl";
 
 const catalogUrl = "http://localhost:6500/test-lib";
+
+test.each([
+  ["ISBN", "9789512445448"],
+  ["URI", "urn:X-EAN:0782376064366"]
+])("shortens %s work URLs", (type, identifier) => {
+  const bookUrl = `${catalogUrl}/works/${type}/${identifier}`;
+  expect(getShortBookIdentifier(bookUrl, catalogUrl)).toEqual({
+    type,
+    identifier
+  });
+});
+
+test("does not shorten work URLs from a different catalog", () => {
+  expect(
+    getShortBookIdentifier(
+      "http://other.example/works/ISBN/9789512445448",
+      catalogUrl
+    )
+  ).toBeUndefined();
+});
 
 test("resolves compact book route segments", () => {
   expect(resolveBookUrl(["ISBN", "9789512445448"], catalogUrl)).toBe(
