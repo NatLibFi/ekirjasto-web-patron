@@ -16,7 +16,6 @@ import BookCover from "../BookCover";
 import BookPassphrase from "./BookPassphrase";
 import BreadcrumbBar from "../BreadcrumbBar";
 import DetailField from "../BookMetaDetail";
-import extractParam from "dataflow/utils";
 import FulfillmentCard from "../FulfillmentCard";
 import Head from "next/head";
 import MediumIndicator from "components/MediumIndicator";
@@ -29,11 +28,12 @@ import useUser from "components/context/UserContext";
 import { useTranslation } from "next-i18next";
 import useLibraryContext from "components/context/LibraryContext";
 import ErrorComponent from "components/Error";
+import { resolveBookUrl } from "utils/bookUrl";
 
 export const BookDetails: React.FC = () => {
   const { locale, query } = useRouter();
   const { catalogUrl } = useLibraryContext();
-  const bookUrl = extractParam(query, "bookUrl");
+  const bookUrl = resolveBookUrl(query.bookUrl, catalogUrl);
 
   // define cache key (unique) for SWR based on
   // bookUrl, locale and catalogUrl.

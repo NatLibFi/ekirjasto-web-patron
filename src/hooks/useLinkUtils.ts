@@ -1,4 +1,5 @@
 import useLibraryContext from "components/context/LibraryContext";
+import getShortBookIdentifier from "utils/bookUrl";
 
 const trailingSlashRegex = /\/$/;
 
@@ -24,6 +25,15 @@ export default function useLinkUtils() {
   }
 
   function buildBookLink(bookUrl: string) {
+    const shortIdentifier = getShortBookIdentifier(bookUrl, catalogUrl);
+    if (shortIdentifier) {
+      const encodedIdentifier = encodeURIComponent(
+        shortIdentifier.identifier
+      ).replace(/%3A/gi, ":");
+      return buildMultiLibraryLink(
+        `/book/${encodeURIComponent(shortIdentifier.type)}/${encodedIdentifier}`
+      );
+    }
     return buildMultiLibraryLink(`/book/${encodeURIComponent(bookUrl)}`);
   }
 
