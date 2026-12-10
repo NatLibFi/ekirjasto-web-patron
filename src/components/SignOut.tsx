@@ -19,7 +19,7 @@ interface SignOutProps {
 }
 
 export const SignOut: React.FC<SignOutProps> = ({
-  color = "ui.black"
+  color = "ui.white"
 }: SignOutProps) => {
   const { t } = useTranslation();
   const dialog = useDialogStore();
@@ -46,9 +46,22 @@ export const SignOut: React.FC<SignOutProps> = ({
   }
   return (
     <>
-      <DialogDisclosure as={Button} color={color} store={dialog}>
-        {t("signOut.signOut")}
-      </DialogDisclosure>
+      <DialogDisclosure
+        store={dialog}
+        render={
+          <Button
+            variant="filled"
+            color={color}
+            style={{
+              border: "1px solid #000000",
+              borderRadius: "30px",
+              fontWeight: "bold"
+            }}
+          >
+            {t("signOut.signOut")}
+          </Button>
+        }
+      />
       <Modal
         hideOnClickOutside
         dialog={dialog}
