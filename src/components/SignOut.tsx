@@ -19,7 +19,7 @@ interface SignOutProps {
 }
 
 export const SignOut: React.FC<SignOutProps> = ({
-  color = "ui.white"
+  color = "ui.gray.light"
 }: SignOutProps) => {
   const { t } = useTranslation();
   const dialog = useDialogStore();
