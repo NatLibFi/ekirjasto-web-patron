@@ -148,14 +148,14 @@ const ReportProblem: React.FC<{ book: AnyBook }> = ({ book }) => {
       <DialogDisclosure
         store={dialog}
         onClick={handleClick}
-        as={Button}
         data-testid="report-problem-link"
-        variant="link"
-        color="ui.gray.extraDark"
         sx={{ fontStyle: "italic", alignSelf: "flex-start", my: 2 }}
-      >
-        {t("bookDetails.reportProblemClosure")}
-      </DialogDisclosure>
+        render={
+          <Button variant="link" color="ui.gray.extraDark">
+            {t("bookDetails.reportProblemClosure")}
+          </Button>
+        }
+      />
     </React.Fragment>
   );
 };

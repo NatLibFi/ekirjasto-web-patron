@@ -300,7 +300,6 @@ const PrevNextButton: React.FC<{
 
   return (
     <Focusable
-      as="div"
       sx={{
         alignItems: "center",
         cursor: "pointer",
