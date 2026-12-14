@@ -74,7 +74,10 @@ export const styleProps = (
   switch (variant) {
     case "filled":
       //Prevent text color from being white if the background is set to white.
-      const textColor = color === "ui.white" ? "ui.black" : "ui.white";
+      const textColor =
+        color === "ui.white" || color === "ui.gray.light"
+          ? "ui.black"
+          : "ui.white";
       return {
         // sets the text style
         variant: "text.body.regular",
