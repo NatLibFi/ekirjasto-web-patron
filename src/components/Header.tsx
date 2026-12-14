@@ -136,7 +136,7 @@ const HeaderLinks: React.FC<{ library: LibraryData }> = ({ library }) => {
       {isAuthenticated ? (
         <SignOut />
       ) : isLoading ? (
-        <Button loading />
+        <Button loading>{null}</Button>
       ) : (
         <NavButton
           style={{ borderRadius: "30px" }}
