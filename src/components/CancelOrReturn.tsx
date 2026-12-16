@@ -11,12 +11,17 @@ import useError from "hooks/useError";
 import { useTranslation } from "next-i18next";
 import { useRouter } from "next/router";
 
-const CancelOrReturn: React.FC<{
+const CancelOrReturn = ({
+  text,
+  loadingText,
+  url,
+  id
+}: {
   text: string;
   loadingText: string;
   url: string | null;
   id: string;
-}> = ({ text, loadingText, url, id }) => {
+}): React.ReactElement | null => {
   const { token, setBook } = useUser();
   const { catalogUrl } = useLibraryContext();
   const [loading, setLoading] = React.useState(false);

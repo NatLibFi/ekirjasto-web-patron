@@ -13,13 +13,19 @@ interface SelectBookProps {
   book: AnyBook;
 }
 
-const SelectBookButton: React.FC<{
+const SelectBookButton = ({
+  book,
+  isSelected,
+  isLoading,
+  onClick,
+  error
+}: {
   book: AnyBook;
   isSelected: boolean;
   isLoading: boolean;
   onClick: () => Promise<void>;
   error?: string;
-}> = ({ book, isSelected, isLoading, onClick, error }) => {
+}): React.ReactElement => {
   const { t } = useTranslation();
 
   const loadingText = isSelected
@@ -57,7 +63,7 @@ const SelectBookButton: React.FC<{
   );
 };
 
-const SelectBookCard: React.FC<SelectBookProps> = ({ book }) => {
+const SelectBookCard = ({ book }: SelectBookProps): React.ReactElement => {
   const { t } = useTranslation();
   const { isLoading, error, toggleSelection } = useSelectBook();
   const { selected } = useUser();

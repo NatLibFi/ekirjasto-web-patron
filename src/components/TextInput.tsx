@@ -25,18 +25,24 @@ const styles = {
   }
 };
 
-const TextInput = React.forwardRef<
+const TextInput = (React.forwardRef<
   HTMLInputElement,
   React.InputHTMLAttributes<HTMLInputElement>
 >(({ type = "text", ...props }, ref) => {
   return <input ref={ref} type={type} sx={styles} {...props} />;
-});
+}) as unknown) as (
+  props: React.InputHTMLAttributes<HTMLInputElement> &
+    React.RefAttributes<HTMLInputElement>
+) => React.ReactElement | null;
 
-export const TextArea = React.forwardRef<
+export const TextArea = (React.forwardRef<
   HTMLTextAreaElement,
   React.InputHTMLAttributes<HTMLTextAreaElement>
 >((props, ref) => {
   return <textarea ref={ref} sx={styles} {...props} />;
-});
+}) as unknown) as (
+  props: React.TextareaHTMLAttributes<HTMLTextAreaElement> &
+    React.RefAttributes<HTMLTextAreaElement>
+) => React.ReactElement | null;
 
 export default TextInput;

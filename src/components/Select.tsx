@@ -7,7 +7,7 @@ import * as React from "react";
 import SvgExpandMore from "icons/ExpandMore";
 
 type SelectProps = React.ComponentProps<"select">;
-const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
+const Select = (React.forwardRef<HTMLSelectElement, SelectProps>(
   ({ children, ...props }, ref) => {
     return (
       <div sx={{ position: "relative" }}>
@@ -40,12 +40,14 @@ const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
       </div>
     );
   }
-);
+) as unknown) as (
+  props: SelectProps & React.RefAttributes<HTMLSelectElement>
+) => React.ReactElement | null;
 
-export const Label: React.FC<React.ComponentProps<"label">> = ({
+export const Label = ({
   children,
   ...props
-}) => {
+}: React.ComponentProps<"label">): React.ReactElement => {
   return (
     <label sx={{ whiteSpace: "nowrap" }} {...props}>
       {children}

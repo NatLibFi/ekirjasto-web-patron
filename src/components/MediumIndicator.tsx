@@ -7,10 +7,13 @@ import { bookMediumMap, getMedium } from "utils/book";
 import { AnyBook } from "interfaces";
 import { useTranslation } from "next-i18next";
 
-const MediumIndicator: React.FC<{ book: AnyBook; className?: string }> = ({
+const MediumIndicator = ({
   book,
   className
-}) => {
+}: {
+  book: AnyBook;
+  className?: string;
+}): React.ReactElement | null => {
   const medium = getMedium(book);
   const { t } = useTranslation();
 
@@ -28,11 +31,14 @@ const MediumIndicator: React.FC<{ book: AnyBook; className?: string }> = ({
 
 export default MediumIndicator;
 
-export const MediumIcon: React.FC<{ book: AnyBook; className?: string }> = ({
+export const MediumIcon = ({
   book,
   className,
   ...rest
-}) => {
+}: {
+  book: AnyBook;
+  className?: string;
+}): React.ReactElement | null => {
   const medium = getMedium(book);
   const { t } = useTranslation();
 
@@ -40,11 +46,18 @@ export const MediumIcon: React.FC<{ book: AnyBook; className?: string }> = ({
   if (medium === "") return null;
   const mediumInfo = bookMediumMap[medium];
   const MediumSvg = mediumInfo.icon;
+  const StrictMediumSvg = (MediumSvg as unknown) as (
+    props: any
+  ) => React.ReactElement | null;
   const mediumAriaLabel = t(
     "mediumIndicator.ariaLabelForIcon" + mediumInfo.name
   );
 
   return MediumSvg ? (
-    <MediumSvg aria-label={mediumAriaLabel} className={className} {...rest} />
+    <StrictMediumSvg
+      aria-label={mediumAriaLabel}
+      className={className}
+      {...rest}
+    />
   ) : null;
 };

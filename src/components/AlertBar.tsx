@@ -15,7 +15,10 @@ interface AlertBarProps {
   backgroundColor: string;
 }
 
-const AlertBar: React.FC<AlertBarProps> = ({ children, backgroundColor }) => {
+const AlertBar = ({
+  children,
+  backgroundColor
+}: AlertBarProps): React.ReactElement | null => {
   const [isExpanded, setIsExpanded] = React.useState(false);
   const [isVisible, setIsVisible] = React.useState(true);
   const { t } = useTranslation();

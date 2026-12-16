@@ -13,7 +13,10 @@ type FormLabelProps = HTMLLabelProps & {
  * A simple form label with styling and
  * can have errors as well.
  */
-const FormLabel: React.FC<FormLabelProps> = ({ children, ...rest }) => {
+const FormLabel = ({
+  children,
+  ...rest
+}: FormLabelProps): React.ReactElement => {
   return (
     <label sx={{ fontSize: "-1", fontWeight: "medium", mr: 2 }} {...rest}>
       {children}

@@ -10,7 +10,7 @@ import AlertBar from "./AlertBar";
 
 const ALLOWED_URI_REGEXP = /^(?:(?:https?:|mailto:)|[^a-z]|[a-z+.-]+(?:[^a-z+.-:]|$))/i;
 
-const ServiceAlert: React.FC = () => {
+const ServiceAlert = (): React.ReactElement | null => {
   const { announcements } = useLibraryContext();
   const { locale } = useRouter();
 
@@ -33,10 +33,13 @@ const ServiceAlert: React.FC = () => {
   );
 };
 
-const SanitizedAnnouncement: React.FC<{ id: string; message: string }> = ({
+const SanitizedAnnouncement = ({
   id,
   message
-}) => {
+}: {
+  id: string;
+  message: string;
+}): React.ReactElement | null => {
   const [sanitized, setSanitized] = React.useState<{
     message: string;
     html: string;

@@ -68,7 +68,7 @@ const buildLinkFromProps = (
  *    - "bookUrl"
  *    - "collectionUrl"
  */
-const Link = React.forwardRef<HTMLAnchorElement, LinkProps>(
+const Link = (React.forwardRef<HTMLAnchorElement, LinkProps>(
   ({ children, className, ...props }, ref) => {
     const linkUtils = useLinkUtils();
     const {
@@ -103,6 +103,8 @@ const Link = React.forwardRef<HTMLAnchorElement, LinkProps>(
       </BaseLink>
     );
   }
-);
+) as unknown) as (
+  props: LinkProps & React.RefAttributes<HTMLAnchorElement>
+) => React.ReactElement | null;
 
 export default Link;

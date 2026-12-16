@@ -40,9 +40,11 @@ const ListLoadingIndicator = () => {
   );
 };
 
-export const InfiniteBookList: React.FC<{ firstPageUrl: string }> = ({
+export const InfiniteBookList = ({
   firstPageUrl
-}) => {
+}: {
+  firstPageUrl: string;
+}): React.ReactElement => {
   const { token } = useUser();
   const { locale } = useRouter();
   const getKey = (pageIndex: number, previousData: CollectionData | null) => {
@@ -93,9 +95,11 @@ export const InfiniteBookList: React.FC<{ firstPageUrl: string }> = ({
   );
 };
 
-export const BookList: React.FC<{
+export const BookList = ({
+  books
+}: {
   books: AnyBook[];
-}> = ({ books }) => {
+}): React.ReactElement => {
   return (
     <ul sx={{ px: [3, 5] }} data-testid="listview-list">
       {books.map(book => (
@@ -105,9 +109,11 @@ export const BookList: React.FC<{
   );
 };
 
-export const BookListItem: React.FC<{
+export const BookListItem = ({
+  book: collectionBook
+}: {
   book: AnyBook;
-}> = ({ book: collectionBook }) => {
+}): React.ReactElement | null => {
   const { loans, recentlyRevokedBooks } = useUser();
   const { t } = useTranslation();
 
@@ -195,10 +201,13 @@ export const BookListItem: React.FC<{
   );
 };
 
-const Description: React.FC<{ book: AnyBook; className?: string }> = ({
+const Description = ({
   book,
   className
-}) => {
+}: {
+  book: AnyBook;
+  className?: string;
+}): React.ReactElement => {
   const { t } = useTranslation();
 
   return (
@@ -217,7 +226,11 @@ const Description: React.FC<{ book: AnyBook; className?: string }> = ({
   );
 };
 
-export const LanesView: React.FC<{ lanes: LaneData[] }> = ({ lanes }) => {
+export const LanesView = ({
+  lanes
+}: {
+  lanes: LaneData[];
+}): React.ReactElement => {
   return (
     <ul sx={{ m: 0, p: 0 }}>
       {lanes.map(lane => (

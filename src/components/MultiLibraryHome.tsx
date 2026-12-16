@@ -7,8 +7,13 @@ import { NextRouter, useRouter } from "next/router";
 import { PageLoader } from "components/LoadingIndicator";
 import { useTranslation } from "next-i18next";
 import { Themed } from "@theme-ui/mdx";
-import Link from "next/link";
+import BaseLink from "next/link";
 import theme from "theme/theme";
+
+const Link = (BaseLink as unknown) as (props: {
+  href: string;
+  children?: React.ReactNode;
+}) => React.ReactElement;
 
 /**
  * Handles the app library routing logic
@@ -18,7 +23,7 @@ import theme from "theme/theme";
  * - if there are no libraries => "No libraries available" is rendered
  * - if multiple libraries are available =>  a selection list of libraries is rendered
  */
-const MultiLibraryHome: React.FC = () => {
+const MultiLibraryHome = (): React.ReactElement => {
   const { libraries, instanceName } = APP_CONFIG;
   const slugs = Object.keys(libraries ?? {});
   const { t } = useTranslation();

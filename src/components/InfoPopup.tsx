@@ -13,10 +13,10 @@ interface InfoProps {
   isError?: boolean;
 }
 
-export const InfoPopup: React.FC<InfoProps> = ({
+export const InfoPopup = ({
   info = "Something went wrong",
   isError = true
-}: InfoProps) => {
+}: InfoProps): React.ReactElement => {
   const { t } = useTranslation();
   const dialog = useDialogStore();
 

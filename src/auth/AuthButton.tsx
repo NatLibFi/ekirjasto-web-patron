@@ -17,10 +17,13 @@ export const authButtonstyles = {
   border: "none"
 };
 
-const AuthButton: React.FC<{
+const AuthButton = ({
+  method,
+  className
+}: {
   method: AppAuthMethod;
   className?: string;
-}> = ({ method, className }) => {
+}): React.ReactElement => {
   const { description, links } = method;
   const imageUrl = links?.find(link => link.rel === "logo")?.href;
   const name = description ?? "Basic Auth";

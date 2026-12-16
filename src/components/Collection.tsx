@@ -16,9 +16,11 @@ import useBreadcrumbContext from "../components/context/BreadcrumbContext";
 import { useTranslation } from "next-i18next";
 import { useRouter } from "next/router";
 
-export const Collection: React.FC<{
+export const Collection = ({
+  title
+}: {
   title?: string;
-}> = ({ title }) => {
+}): React.ReactElement => {
   const { collection, collectionUrl, isValidating, error } = useCollection();
   const { t } = useTranslation();
   const { locale } = useRouter();

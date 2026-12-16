@@ -13,14 +13,14 @@ type StackProps = {
   children?: React.ReactNode;
   role?: string;
 };
-const Stack: React.FC<StackProps> = ({
+const Stack = ({
   direction = "row",
   spacing = 2,
   children,
   className,
   role,
   ...rest
-}) => {
+}: StackProps): React.ReactElement => {
   return (
     <div
       className={className}
