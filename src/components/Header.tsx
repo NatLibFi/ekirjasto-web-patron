@@ -17,8 +17,19 @@ import { PasskeyCreate } from "auth/PasskeyCreate";
 import { useTranslation } from "next-i18next";
 import LanguageSelector from "components/LanguageSelector";
 import EkirjastoHeaderLogo from "components/logosAndBadges/EkirjastoHeaderLogo";
+import asStrictComponentType from "utils/asStrictComponentType";
 
-const HeaderFC: React.FC<{ className?: string }> = ({ className }) => {
+const StrictEkirjastoHeaderLogo = asStrictComponentType(EkirjastoHeaderLogo);
+const StrictSearch = asStrictComponentType(Search);
+const StrictLanguageSelector = asStrictComponentType(LanguageSelector);
+const StrictAnchorButton = asStrictComponentType(AnchorButton);
+const StrictSignOut = asStrictComponentType(SignOut);
+
+const HeaderFC = ({
+  className
+}: {
+  className?: string;
+}): React.ReactElement => {
   const library = useLibraryContext();
 
   return (
@@ -42,7 +53,7 @@ const HeaderFC: React.FC<{ className?: string }> = ({ className }) => {
           mb: [1, 0]
         }}
       >
-        <EkirjastoHeaderLogo />
+        <StrictEkirjastoHeaderLogo />
       </Stack>
 
       <Stack
@@ -54,13 +65,17 @@ const HeaderFC: React.FC<{ className?: string }> = ({ className }) => {
         }}
       >
         <HeaderLinks library={library} />
-        <Search sx={{ minWidth: ["initial", 370], mr: [3, 0] }} />
+        <StrictSearch sx={{ minWidth: ["initial", 370], mr: [3, 0] }} />
       </Stack>
     </header>
   );
 };
 
-const HeaderLinks: React.FC<{ library: LibraryData }> = ({ library }) => {
+const HeaderLinks = ({
+  library
+}: {
+  library: LibraryData;
+}): React.ReactElement => {
   const { isAuthenticated, isLoading } = useUser();
   const { baseLoginUrl } = useLogin();
   const { t } = useTranslation();
@@ -73,10 +88,10 @@ const HeaderLinks: React.FC<{ library: LibraryData }> = ({ library }) => {
         justifyContent: ["center", "flex-end"]
       }}
     >
-      <LanguageSelector />
+      <StrictLanguageSelector />
 
       {library?.headerLinks?.map(link => (
-        <AnchorButton
+        <StrictAnchorButton
           variant="ghost"
           color="ui.black"
           href={link.href}
@@ -84,7 +99,7 @@ const HeaderLinks: React.FC<{ library: LibraryData }> = ({ library }) => {
           key={link.href}
         >
           {link.title}
-        </AnchorButton>
+        </StrictAnchorButton>
       ))}
 
       <NavButton
@@ -134,7 +149,7 @@ const HeaderLinks: React.FC<{ library: LibraryData }> = ({ library }) => {
       {isAuthenticated && <PasskeyCreate />}
 
       {isAuthenticated ? (
-        <SignOut />
+        <StrictSignOut />
       ) : isLoading ? (
         <Button loading>{null}</Button>
       ) : (
