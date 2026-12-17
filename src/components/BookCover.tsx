@@ -7,6 +7,7 @@ import { MediumIcon } from "./MediumIndicator";
 import { AnyBook } from "interfaces";
 import LazyImage from "components/LazyImage";
 import { useTranslation } from "next-i18next";
+import asStrictComponentType from "utils/asStrictComponentType";
 
 /**
  * This is meant to be a book cover. Primarily the image and styling,
@@ -14,12 +15,17 @@ import { useTranslation } from "next-i18next";
  */
 
 type ImageLoadState = "loading" | "error" | "success";
+const StrictAspectRatio = asStrictComponentType(AspectRatio);
 
-const BookCover: React.FC<{
+const BookCover = ({
+  book,
+  className,
+  showMedium = false
+}: {
   book: AnyBook;
   className?: string;
   showMedium?: boolean;
-}> = ({ book, className, showMedium = false }) => {
+}): React.ReactElement => {
   const { t } = useTranslation();
   const [state, setState] = React.useState<ImageLoadState>("loading");
   const { imageUrl } = book;
@@ -40,7 +46,7 @@ const BookCover: React.FC<{
       aria-label={t("bookCover.coverOfBook") + `${book.title}`}
       role="img"
     >
-      <AspectRatio
+      <StrictAspectRatio
         ratio={2 / 3}
         sx={{
           width: "100%",
@@ -54,7 +60,7 @@ const BookCover: React.FC<{
         }}
       >
         <MediumIcon book={book} sx={{ height: "30%", fill: "ui.gray.dark" }} />
-      </AspectRatio>
+      </StrictAspectRatio>
       <LazyImage
         alt={t("bookCover.coverOfBook") + `${book.title}`}
         src={imageUrl}

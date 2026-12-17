@@ -2,7 +2,7 @@ import React, { useEffect, useRef } from "react";
 import useLibraryContext from "./context/LibraryContext";
 import { useTranslation } from "next-i18next";
 
-const Feedback: React.FC = () => {
+const Feedback = (): React.ReactElement => {
   const iframeRef = useRef<HTMLIFrameElement>(null);
   const library = useLibraryContext();
   const { t } = useTranslation();

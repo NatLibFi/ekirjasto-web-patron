@@ -7,13 +7,18 @@ import { H1 } from "./Text";
 import { OPDS1 } from "interfaces";
 import { PageLoader } from "components/LoadingIndicator";
 import { useTranslation } from "next-i18next";
-import Link from "next/link";
+import BaseLink from "next/link";
+
+const Link = (BaseLink as unknown) as (props: {
+  href: string;
+  children?: React.ReactNode;
+}) => React.ReactElement;
 
 interface ErrorComponentProps {
   info?: OPDS1.ProblemDocument;
 }
 
-const ErrorComponent: React.FC<ErrorComponentProps> = ({ info }) => {
+const ErrorComponent = ({ info }: ErrorComponentProps): React.ReactElement => {
   const { t } = useTranslation();
 
   // extract error information

@@ -8,7 +8,7 @@ import * as React from "react";
 type NativeComponent<
   T extends keyof JSX.IntrinsicElements | React.JSXElementConstructor<any>,
   P = Record<string, unknown>
-> = React.FC<React.ComponentProps<T> & P>;
+> = (props: React.ComponentProps<T> & P) => React.ReactElement | null;
 
 export const H1: NativeComponent<"h1"> = ({ children, ...rest }) => {
   return (

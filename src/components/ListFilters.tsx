@@ -9,9 +9,11 @@ import FormLabel from "components/form/FormLabel";
 import useLinkUtils from "hooks/useLinkUtils";
 import { useTranslation } from "next-i18next";
 
-const ListFilters: React.FC<{ collection: CollectionData }> = ({
+const ListFilters = ({
   collection
-}) => {
+}: {
+  collection: CollectionData;
+}): React.ReactElement => {
   const { facetGroups } = collection;
   return (
     <div
@@ -28,9 +30,11 @@ const ListFilters: React.FC<{ collection: CollectionData }> = ({
   );
 };
 
-const FacetSelector: React.FC<{
+const FacetSelector = ({
+  facetGroup
+}: {
   facetGroup: FacetGroupData;
-}> = ({ facetGroup }) => {
+}): React.ReactElement => {
   const linkUtils = useLinkUtils();
   const { t } = useTranslation();
 

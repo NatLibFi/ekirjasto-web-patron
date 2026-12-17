@@ -6,10 +6,13 @@ import { H1 } from "./Text";
 import { CollectionData } from "interfaces";
 import ListFilters from "components/ListFilters";
 
-const PageTitle: React.FC<{
+const PageTitle = ({
+  children,
+  collection
+}: {
   children?: React.ReactNode;
   collection?: CollectionData;
-}> = ({ children, collection }) => {
+}): React.ReactElement => {
   return (
     <div
       sx={{

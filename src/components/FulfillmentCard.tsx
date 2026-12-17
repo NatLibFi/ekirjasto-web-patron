@@ -28,7 +28,11 @@ import { useTranslation } from "next-i18next";
 import SelectBookCard from "./SelectBookCard";
 import useLibraryContext from "components/context/LibraryContext";
 
-const FulfillmentCard: React.FC<{ book: AnyBook }> = ({ book }) => {
+const FulfillmentCard = ({
+  book
+}: {
+  book: AnyBook;
+}): React.ReactElement | null => {
   const { t } = useTranslation();
 
   return (
@@ -50,9 +54,11 @@ const FulfillmentCard: React.FC<{ book: AnyBook }> = ({ book }) => {
   );
 };
 
-const FulfillmentContent: React.FC<{
+const FulfillmentContent = ({
+  book
+}: {
   book: AnyBook;
-}> = ({ book }) => {
+}): React.ReactElement | null => {
   const { t } = useTranslation();
 
   if (bookIsBorrowable(book)) {
@@ -89,7 +95,7 @@ const FulfillmentContent: React.FC<{
 //
 // Note: adding or removing book from Favorites is a secondary action
 // and handled separately via SelectBookCard component
-const AccessCard: React.FC<{ book: AnyBook }> = ({ book }) => {
+const AccessCard = ({ book }: { book: AnyBook }): React.ReactElement | null => {
   const { t } = useTranslation();
   const library = useLibraryContext();
 

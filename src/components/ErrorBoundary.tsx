@@ -11,8 +11,17 @@ export type FallbackProps = {
   info: React.ErrorInfo;
   clearError: () => void;
 };
+type StrictFallbackComponent = (
+  props: FallbackProps
+) => React.ReactElement | null;
+const StrictBugsnagErrorBoundary = (BugsnagErrorBoundary as unknown) as (props: {
+  FallbackComponent: StrictFallbackComponent;
+  children?: React.ReactNode;
+}) => React.ReactElement | null;
 
-export const DefaultFallback: React.FC<FallbackProps> = ({ error }) => {
+export const DefaultFallback = ({
+  error
+}: FallbackProps): React.ReactElement => {
   const { t } = useTranslation();
 
   return (
@@ -29,7 +38,7 @@ type ErrorState = { error?: Error; info?: React.ErrorInfo };
 const initialState: ErrorState = { error: undefined, info: undefined };
 class DefaultErrorBoundary extends React.Component<
   {
-    FallbackComponent: React.ComponentType<FallbackProps>;
+    FallbackComponent: StrictFallbackComponent;
     children?: React.ReactNode;
   },
   ErrorState
@@ -69,10 +78,13 @@ class DefaultErrorBoundary extends React.Component<
   }
 }
 
-export const ErrorBoundary: React.FC<{
-  fallback?: React.ComponentType<FallbackProps>;
+export const ErrorBoundary = ({
+  children,
+  fallback: Fallback = DefaultFallback
+}: {
+  fallback?: StrictFallbackComponent;
   children?: React.ReactNode;
-}> = ({ children, fallback: Fallback = DefaultFallback }) => {
+}): React.ReactElement => {
   if (!BugsnagErrorBoundary) {
     return (
       <DefaultErrorBoundary FallbackComponent={Fallback}>
@@ -81,28 +93,31 @@ export const ErrorBoundary: React.FC<{
     );
   }
   return (
-    <BugsnagErrorBoundary FallbackComponent={Fallback}>
+    <StrictBugsnagErrorBoundary FallbackComponent={Fallback}>
       {children}
-    </BugsnagErrorBoundary>
+    </StrictBugsnagErrorBoundary>
   );
 };
 
 export default function withErrorBoundary<T>(
   Component: React.ComponentType<T>,
-  Fallback: React.ComponentType<FallbackProps> = DefaultFallback
+  Fallback: StrictFallbackComponent = DefaultFallback
 ) {
-  const Wrapped = (props: any) => {
+  const StrictComponent = (Component as unknown) as (
+    props: T
+  ) => React.ReactElement | null;
+  const Wrapped = (props: any): React.ReactElement => {
     if (!BugsnagErrorBoundary) {
       return (
         <DefaultErrorBoundary FallbackComponent={Fallback}>
-          <Component {...props} />
+          <StrictComponent {...props} />
         </DefaultErrorBoundary>
       );
     }
     return (
-      <BugsnagErrorBoundary FallbackComponent={Fallback}>
-        <Component {...props} />
-      </BugsnagErrorBoundary>
+      <StrictBugsnagErrorBoundary FallbackComponent={Fallback}>
+        <StrictComponent {...props} />
+      </StrictBugsnagErrorBoundary>
     );
   };
 

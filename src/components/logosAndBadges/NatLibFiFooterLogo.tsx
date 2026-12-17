@@ -9,7 +9,10 @@ import SvgNatLibFiBlackEN from "icons/NatLibFiBlackEN";
 import SvgNatLibFiBlackFISV from "icons/NatLibFiBlackFISV";
 
 // define map for all language versions of NatLibFi logos
-const localisedLogos: Record<string, React.FC> = {
+const localisedLogos: Record<
+  string,
+  (props?: any) => React.ReactElement | null
+> = {
   fi: SvgNatLibFiBlackFISV,
   sv: SvgNatLibFiBlackFISV,
   en: SvgNatLibFiBlackEN

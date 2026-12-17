@@ -22,11 +22,15 @@ import useError from "hooks/useError";
 import useLinkUtils from "hooks/useLinkUtils";
 import { useTranslation } from "next-i18next";
 
-const FulfillmentButton: React.FC<{
+const FulfillmentButton = ({
+  details,
+  book,
+  isPrimaryAction
+}: {
   details: AnyFullfillment;
   book: FulfillableBook;
   isPrimaryAction: boolean;
-}> = ({ details, book, isPrimaryAction }) => {
+}): React.ReactElement | null => {
   switch (details.type) {
     case "download":
       return (
@@ -73,12 +77,17 @@ function getButtonStyles(isPrimaryAction: boolean) {
       } as const);
 }
 
-const ReadOnlineExternal: React.FC<{
+const ReadOnlineExternal = ({
+  details,
+  isPrimaryAction,
+  trackOpenBookUrl,
+  isAudiobook
+}: {
   details: ReadExternalFulfillment;
   isPrimaryAction: boolean;
   isAudiobook: boolean;
   trackOpenBookUrl: string | null;
-}> = ({ details, isPrimaryAction, trackOpenBookUrl, isAudiobook }) => {
+}): React.ReactElement => {
   const { catalogUrl } = useLibraryContext();
   const { token } = useUser();
   const [loading, setLoading] = React.useState(false);
@@ -123,12 +132,17 @@ const ReadOnlineExternal: React.FC<{
   );
 };
 
-const ReadOnlineInternal: React.FC<{
+const ReadOnlineInternal = ({
+  details,
+  isPrimaryAction,
+  trackOpenBookUrl,
+  isAudiobook
+}: {
   details: ReadInternalFulfillment;
   trackOpenBookUrl: string | null;
   isAudiobook: boolean;
   isPrimaryAction: boolean;
-}> = ({ details, isPrimaryAction, trackOpenBookUrl, isAudiobook }) => {
+}): React.ReactElement => {
   const router = useRouter();
   const { buildMultiLibraryLink } = useLinkUtils();
 
@@ -148,12 +162,16 @@ const ReadOnlineInternal: React.FC<{
   );
 };
 
-const DownloadButton: React.FC<{
+const DownloadButton = ({
+  details,
+  title,
+  isPrimaryAction
+}: {
   details: DownloadFulfillment;
   title: string;
   isPrimaryAction: boolean;
   style?: React.CSSProperties;
-}> = ({ details, title, isPrimaryAction }) => {
+}): React.ReactElement => {
   const { buttonLabel } = details;
   const [loading, setLoading] = React.useState(false);
   const { error, handleError, clearError } = useError();

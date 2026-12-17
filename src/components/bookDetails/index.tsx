@@ -30,7 +30,7 @@ import useLibraryContext from "components/context/LibraryContext";
 import ErrorComponent from "components/Error";
 import { resolveBookUrl } from "utils/bookUrl";
 
-export const BookDetails: React.FC = () => {
+export const BookDetails = (): React.ReactElement => {
   const { locale, query } = useRouter();
   const { catalogUrl } = useLibraryContext();
   const bookUrl = resolveBookUrl(query.bookUrl, catalogUrl);

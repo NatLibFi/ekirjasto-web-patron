@@ -17,7 +17,10 @@ type ProviderProps = {
 /**
  * Combines all of the apps context provider into a single component for simplicity
  */
-const AppContextProvider: React.FC<ProviderProps> = ({ children, library }) => {
+const AppContextProvider = ({
+  children,
+  library
+}: ProviderProps): React.ReactElement => {
   const theme = makeTheme(library.colors);
 
   return (

@@ -116,7 +116,7 @@ export default function Logout(): React.ReactElement {
   return <LoadingIndicator />;
 }
 
-const NoAuth: React.FC = () => {
+const NoAuth = (): React.ReactElement => {
   const { t } = useTranslation();
   return (
     <div sx={{ display: "flex", justifyContent: "center", maxWidth: 500 }}>

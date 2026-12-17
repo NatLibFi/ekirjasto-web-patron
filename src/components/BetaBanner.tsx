@@ -33,7 +33,7 @@ const buttonStyle: React.CSSProperties = {
 // define key name for browser session storage
 const STORAGE_KEY = "beta-banner-closed";
 
-const BetaBanner: React.FC = () => {
+const BetaBanner = (): React.ReactElement => {
   const { t } = useTranslation();
 
   // define state for banner visibility, set default state as false

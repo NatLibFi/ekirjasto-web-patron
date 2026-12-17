@@ -14,7 +14,10 @@ const EKIRJASTO_GOOGLE_PLAY_URL =
   "https://play.google.com/store/apps/details?id=fi.kansalliskirjasto.ekirjasto";
 
 // define map for all language versions of Google Play badge
-const localisedBadges: Record<string, React.FC> = {
+const localisedBadges: Record<
+  string,
+  (props?: any) => React.ReactElement | null
+> = {
   fi: SvgGetItOnGooglePlayBadgeFI,
   sv: SvgGetItOnGooglePlayBadgeSV,
   en: SvgGetItOnGooglePlayBadgeEN

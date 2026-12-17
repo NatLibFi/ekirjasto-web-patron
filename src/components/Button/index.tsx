@@ -21,7 +21,7 @@ type ButtonOwnProps = {
   className?: string;
   iconLeft?: React.ComponentType;
   iconRight?: React.ComponentType;
-  children: React.ReactNode;
+  children?: React.ReactNode;
 };
 
 /**
@@ -36,10 +36,12 @@ type ButtonProps = React.ComponentPropsWithoutRef<typeof BaseButton> &
     loading?: boolean;
     loadingText?: string;
   };
-const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(function (
+type StrictComponent<Props> = (props: Props) => React.ReactElement | null;
+
+const Button = (React.forwardRef<HTMLButtonElement, ButtonProps>(function (
   props,
   ref
-) {
+): React.ReactElement {
   const {
     variant = defaultVariant,
     color = defaultColor,
@@ -63,11 +65,14 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(function (
       <ButtonContent {...props} />
     </BaseButton>
   );
-});
+}) as unknown) as StrictComponent<ButtonProps>;
 
-const ButtonContent: React.FC<
-  ButtonProps | NavButtonProps | AnchorButtonProps
-> = ({ iconLeft: IconLeft, iconRight: IconRight, children, ...rest }) => {
+const ButtonContent = ({
+  iconLeft: IconLeft,
+  iconRight: IconRight,
+  children,
+  ...rest
+}: ButtonProps | NavButtonProps | AnchorButtonProps): React.ReactElement => {
   const loading = "loading" in rest ? rest.loading : false;
   const loadingText = "loadingText" in rest ? rest.loadingText : undefined;
   return (

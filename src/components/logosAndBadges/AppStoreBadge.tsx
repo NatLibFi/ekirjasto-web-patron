@@ -14,7 +14,10 @@ const EKIRJASTO_APP_STORE_URL =
   "https://apps.apple.com/fi/app/e-kirjasto/id6471490203";
 
 // define map for all language versions of App Store badge
-const localisedBadges: Record<string, React.FC> = {
+const localisedBadges: Record<
+  string,
+  (props?: any) => React.ReactElement | null
+> = {
   fi: SvgDownloadOnTheAppStoreBadgeFI,
   sv: SvgDownloadOnTheAppStoreBadgeSV,
   en: SvgDownloadOnTheAppStoreBadgeEN

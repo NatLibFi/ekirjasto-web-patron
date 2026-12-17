@@ -5,15 +5,18 @@ import * as React from "react";
 import { Spinner } from "theme-ui";
 import { H2 } from "./Text";
 import { useTranslation } from "next-i18next";
+import asStrictComponentType from "utils/asStrictComponentType";
 
-const LoadingIndicator: React.FC<React.ComponentProps<typeof Spinner>> = ({
+const StrictSpinner = asStrictComponentType(Spinner);
+
+const LoadingIndicator = ({
   color = "ui.black",
   ...props
-}) => {
-  return <Spinner color={color} {...props} />;
+}): React.ReactElement => {
+  return <StrictSpinner color={color} {...props} />;
 };
 
-export const PageLoader = () => {
+export const PageLoader = (): React.ReactElement => {
   const { t } = useTranslation();
   return (
     <div

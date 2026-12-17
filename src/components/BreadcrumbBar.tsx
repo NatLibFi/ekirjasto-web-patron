@@ -11,12 +11,17 @@ import { LinkData } from "interfaces";
 import useLibraryContext from "components/context/LibraryContext";
 import { useTranslation } from "next-i18next";
 
-const BreadcrumbBar: React.FC<{
+const BreadcrumbBar = ({
+  children,
+  className,
+  currentLocation,
+  breadcrumbs: crumbsIn
+}: {
   className?: string;
   currentLocation?: string;
   breadcrumbs?: Readonly<LinkData[]>;
   children?: React.ReactNode;
-}> = ({ children, className, currentLocation, breadcrumbs: crumbsIn }) => {
+}): React.ReactElement => {
   // make a local copy, so we can mutate this array without
   // affecting the referenced value
 

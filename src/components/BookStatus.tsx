@@ -11,7 +11,7 @@ import SvgPhone from "icons/Phone";
 import { APP_CONFIG } from "utils/env";
 import { useTranslation } from "next-i18next";
 
-const BookStatus: React.FC<{ book: AnyBook }> = ({ book }) => {
+const BookStatus = ({ book }: { book: AnyBook }): React.ReactElement => {
   const { status } = book;
   const { t } = useTranslation();
 
@@ -59,7 +59,7 @@ const BookStatus: React.FC<{ book: AnyBook }> = ({ book }) => {
   );
 };
 
-const Availability: React.FC<{ book: AnyBook }> = ({ book }) => {
+const Availability = ({ book }: { book: AnyBook }): React.ReactElement => {
   const { t } = useTranslation();
   const availabilityString = getAvailabilityString(book, t);
 

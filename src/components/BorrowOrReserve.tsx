@@ -7,11 +7,15 @@ import Button from "./Button";
 import { Text } from "./Text";
 import Stack from "components/Stack";
 
-const BorrowOrReserve: React.FC<{
+const BorrowOrReserve = ({
+  isBorrow,
+  url,
+  className
+}: {
   isBorrow: boolean;
   url: string;
   className?: string;
-}> = ({ isBorrow, url, className }) => {
+}): React.ReactElement => {
   const {
     isLoading,
     loadingText,

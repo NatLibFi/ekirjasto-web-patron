@@ -42,7 +42,7 @@ export default function Login(): React.ReactElement {
   return <LoadingIndicator />;
 }
 
-const NoAuth: React.FC = () => {
+const NoAuth = (): React.ReactElement => {
   const { t } = useTranslation();
 
   return (

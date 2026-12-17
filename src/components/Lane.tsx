@@ -5,7 +5,7 @@ import * as React from "react";
 import { AspectRatio, Card } from "@theme-ui/components";
 import { Focusable } from "@ariakit/react/focusable";
 import Book, { BOOK_HEIGHT, BOOK_WIDTH } from "./BookCard";
-import withErrorBoundary, { FallbackProps } from "./ErrorBoundary";
+import withErrorBoundary from "./ErrorBoundary";
 import { lighten } from "@theme-ui/color";
 import { H2 } from "./Text";
 import { NavButton } from "./Button";
@@ -16,6 +16,10 @@ import Link from "components/Link";
 import { Text } from "components/Text";
 import { useInView } from "react-intersection-observer";
 import { useTranslation } from "next-i18next";
+import asStrictComponentType from "utils/asStrictComponentType";
+
+const StrictAspectRatio = asStrictComponentType(AspectRatio);
+const StrictCard = asStrictComponentType(Card);
 
 type BookRefs = {
   [id: string]: React.RefObject<HTMLLIElement>;
@@ -53,11 +57,24 @@ const getfilteredBooksAndRefs = (books: AnyBook[], omitIds?: string[]) => {
  * - scrolls automatically on button clicks
  * - allows the user to free scroll / swipe also
  */
-const Lane: React.FC<{
+const Lane = ({
+  omitIds,
+  titleTag: TitleTag = H2,
+  lane: { title, books, url }
+}: {
   lane: LaneData;
   omitIds?: string[];
-  titleTag?: React.ComponentType;
-}> = ({ omitIds, titleTag: TitleTag = H2, lane: { title, books, url } }) => {
+  titleTag?: React.ComponentType<any>;
+}): React.ReactElement | null => {
+  const StrictTitleTag = (TitleTag as unknown) as (
+    props: any
+  ) => React.ReactElement | null;
+  const StrictBook = (Book as unknown) as (
+    props: any
+  ) => React.ReactElement | null;
+  const StrictSeeMoreBlock = (SeeMoreBlock as unknown) as (
+    props: any
+  ) => React.ReactElement | null;
   /**
    * We compute these values within a useMemo hook so that they don't change
    * on every render
@@ -179,12 +196,12 @@ const Lane: React.FC<{
           alignItems: "baseline"
         }}
       >
-        <TitleTag
+        <StrictTitleTag
           aria-label={`${title} collection`}
           sx={{ pr: [3, 5], m: 0, mb: 3 }}
         >
           {title}
-        </TitleTag>
+        </StrictTitleTag>
         <NavButton
           variant="link"
           collectionUrl={url}
@@ -219,9 +236,9 @@ const Lane: React.FC<{
           onScroll={handleScroll}
         >
           {filteredBooks.map(book => (
-            <Book key={book.id} book={book} ref={bookRefs[book.id]} />
+            <StrictBook key={book.id} book={book} ref={bookRefs[book.id]} />
           ))}
-          <SeeMoreBlock url={url} title={title} ref={ref} />
+          <StrictSeeMoreBlock url={url} title={title} ref={ref} />
         </ul>
 
         <PrevNextButton onClick={handleRightClick} disabled={isAtEnd} />
@@ -245,7 +262,7 @@ const SeeMoreBlock = React.forwardRef<HTMLLIElement, SeeMoreBlockProps>(
         }}
         ref={ref}
       >
-        <AspectRatio
+        <StrictAspectRatio
           ratio={2 / 3}
           sx={{
             alignItems: "center",
@@ -269,7 +286,7 @@ const SeeMoreBlock = React.forwardRef<HTMLLIElement, SeeMoreBlockProps>(
               }
             }}
           >
-            <Card
+            <StrictCard
               sx={{
                 left: 0,
                 p: 2,
@@ -283,19 +300,23 @@ const SeeMoreBlock = React.forwardRef<HTMLLIElement, SeeMoreBlockProps>(
                 <Text>{t("lane.seeAll")}</Text>
                 <Text variant="text.headers.tertiary">{props.title}</Text>
               </Stack>
-            </Card>
+            </StrictCard>
           </Link>
-        </AspectRatio>
+        </StrictAspectRatio>
       </li>
     );
   }
 );
 
-const PrevNextButton: React.FC<{
+const PrevNextButton = ({
+  onClick,
+  isPrev = false,
+  disabled
+}: {
   onClick: () => void;
   isPrev?: boolean;
   disabled: boolean;
-}> = ({ onClick, isPrev = false, disabled }) => {
+}): React.ReactElement => {
   const { t } = useTranslation();
 
   return (
@@ -327,7 +348,7 @@ const PrevNextButton: React.FC<{
   );
 };
 
-const LaneErrorFallback: React.FC<FallbackProps> = () => {
+const LaneErrorFallback = (): React.ReactElement => {
   const { t } = useTranslation();
 
   return (

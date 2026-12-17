@@ -16,7 +16,11 @@ interface LLImgProps extends React.ImgHTMLAttributes<HTMLImageElement> {}
  * @param LLImgProps - extends from the default img tag props so that we can eventually add the ability for the developer to pass in a custom root element
  */
 
-const LazyImage: React.FC<LLImgProps> = ({ src, alt, ...otherProps }) => {
+const LazyImage = ({
+  src,
+  alt,
+  ...otherProps
+}: LLImgProps): React.ReactElement => {
   const { ref, inView } = useInView({
     rootMargin: `${BOOK_HEIGHT}px 0px`,
     threshold: 0,

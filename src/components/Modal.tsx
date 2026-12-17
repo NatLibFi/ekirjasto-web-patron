@@ -32,7 +32,7 @@ type ModalProps = {
   children?: React.ReactNode;
 };
 
-const Modal: React.FC<ModalProps> = ({
+const Modal = ({
   dialog,
   hide,
   children,
@@ -41,7 +41,7 @@ const Modal: React.FC<ModalProps> = ({
   hideOnClickOutside,
   role,
   showClose = true
-}) => {
+}: ModalProps): React.ReactElement => {
   return (
     <Dialog
       store={dialog}

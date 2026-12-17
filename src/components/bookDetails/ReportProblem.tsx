@@ -25,7 +25,11 @@ const getDisplayType = (type: string) =>
 
 type ComplaintFormData = Required<ComplaintData>;
 
-const ReportProblem: React.FC<{ book: AnyBook }> = ({ book }) => {
+const ReportProblem = ({
+  book
+}: {
+  book: AnyBook;
+}): React.ReactElement | null => {
   const { state, dialog, dispatch, postComplaint } = useComplaints(book);
 
   const hasReportUrl = Boolean(getReportUrl(book.raw));
@@ -53,7 +57,7 @@ const ReportProblem: React.FC<{ book: AnyBook }> = ({ book }) => {
   }
 
   return (
-    <React.Fragment>
+    <>
       <Modal
         dialog={dialog}
         label={t("bookDetails.labelForReportProblemModal")}
@@ -156,7 +160,7 @@ const ReportProblem: React.FC<{ book: AnyBook }> = ({ book }) => {
           </Button>
         }
       />
-    </React.Fragment>
+    </>
   );
 };
 

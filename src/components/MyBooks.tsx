@@ -40,7 +40,7 @@ function compareTitles(a: AnyBook, b: AnyBook): 0 | -1 | 1 {
   return -1;
 }
 
-export const MyBooks: React.FC = () => {
+export const MyBooks = (): React.ReactElement => {
   const { t } = useTranslation();
   const { loans, selected, isLoading } = useUser();
   const sortedBooks = loans ? sortBooksByLoanExpirationDate(loans) : [];
@@ -80,25 +80,27 @@ export const MyBooks: React.FC = () => {
   );
 };
 
-const LoansContent: React.FC<{ books: AnyBook[] }> = ({ books }) => {
+const LoansContent = ({ books }: { books: AnyBook[] }): React.ReactElement => {
   return (
-    <React.Fragment>
+    <>
       <BookList books={books} />
-    </React.Fragment>
+    </>
   );
 };
 
-const SelectedBooksContent: React.FC<{
+const SelectedBooksContent = ({
+  books
+}: {
   books: AnyBook[];
-}> = ({ books }) => {
+}): React.ReactElement => {
   return (
-    <React.Fragment>
+    <>
       {books.map(book => (
         <div key={book.id} sx={{ mb: 3 }}>
           <BookList books={[book]} />
         </div>
       ))}
-    </React.Fragment>
+    </>
   );
 };
 
