@@ -83,9 +83,18 @@ export default function withAppProps(
               e
             );
       track.error(error, { severity: "error" });
+      // Load translations for error pages as well so components rendered from
+      // the error state still have an initialized i18next instance.
+      const currentLocale = ctx.locale ?? APP_DEFAULT_LOCALE;
+      const translations = await serverSideTranslations(currentLocale, [
+        "translations"
+      ]);
+
       return {
         props: {
-          error: error.info
+          error: error.info,
+          _locale: currentLocale,
+          ...translations
         },
         // library data will be revalidated often for error pages.
         revalidate: 1

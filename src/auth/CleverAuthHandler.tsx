@@ -9,12 +9,14 @@ import useUser from "components/context/UserContext";
 import { clientOnly } from "components/ClientOnly";
 import useLoginRedirectUrl from "auth/useLoginRedirect";
 import ApplicationError from "errors";
+import { useTranslation } from "next-i18next";
 
 const CleverAuthHandler: React.FC<{ method: OPDS1.CleverAuthMethod }> = ({
   method
 }) => {
   const { token } = useUser();
   const { fullSuccessUrl } = useLoginRedirectUrl();
+  const { t } = useTranslation();
 
   const authenticateHref = method.links?.find(
     link => link.rel === "authenticate"
@@ -44,7 +46,7 @@ const CleverAuthHandler: React.FC<{ method: OPDS1.CleverAuthMethod }> = ({
   return (
     <Stack direction="column" sx={{ alignItems: "center" }}>
       <LoadingIndicator />
-      Logging in with Clever...
+      {t("cleverAuthHandler.loggingIn")}
     </Stack>
   );
 };
