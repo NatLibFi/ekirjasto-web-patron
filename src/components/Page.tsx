@@ -29,7 +29,7 @@ const Page = (props: AppPropsWithChildren) => {
           height: "100vh"
         }}
       >
-        <PageLoader />
+        <PageLoader showLabel={false} />
       </div>
     );
   }
