@@ -44,9 +44,9 @@ const EkirjastoAuthHandler: React.FC<{ method: ClientEkirjastoMethod }> = ({
     }
   };
 
-  const ariaLabelForTOC =
-    t("ekirjastoAuthHandler.endUserAgreementInfoTextWithLink") +
-    t("externalLink.opensInNewTab");
+  const ariaLabelForTOC = t(
+    "ekirjastoAuthHandler.endUserAgreementInfoTextWithLinkAndExternalLink"
+  );
 
   return (
     <Stack direction="column" spacing={2} sx={{ alignItems: "center" }}>
