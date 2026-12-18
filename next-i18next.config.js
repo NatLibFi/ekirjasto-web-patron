@@ -9,9 +9,8 @@ const path = require("path");
 // define the i18n (internationalization) settings.
 // Supported languages in the application
 // are Finnish, English, and Swedish.
-// The default language for the application is Finnish,
-// which is also used as the fallback language
-// if a translation is missing.
+// The default language for the application is Finnish.
+// English is used as the fallback language if a translation is missing.
 // Note: these duplicate locale definitions are used until
 // project is changed to support typescript next config
 const i18nConfig = {
@@ -44,6 +43,7 @@ const translationNamespaces = ["translations"];
 //    made to the translations without restarting the server
 const nextI18NextConfig = {
   i18n: i18nConfig,
+  fallbackLng: "en",
   defaultNS: defaultTranslationNamespace,
   keySeparator: false,
   localePath: languageFilesPath,
