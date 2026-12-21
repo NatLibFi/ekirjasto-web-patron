@@ -75,7 +75,9 @@ const BreadcrumbBar = ({
               )
           )}
           <ListItem
-            aria-label={t("breadcrumbBar.currentLocation") + `${lastItem}`}
+            aria-label={t("breadcrumbBar.currentLocation", {
+              location: lastItem
+            })}
           >
             {lastItem ? lastItem : ""}
           </ListItem>

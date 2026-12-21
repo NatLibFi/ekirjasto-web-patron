@@ -43,7 +43,7 @@ const BookCover = ({
           height: "100%"
         }
       }}
-      aria-label={t("bookCover.coverOfBook") + `${book.title}`}
+      aria-label={t("bookCover.coverOfBook", { title: book.title })}
       role="img"
     >
       <StrictAspectRatio
@@ -62,7 +62,7 @@ const BookCover = ({
         <MediumIcon book={book} sx={{ height: "30%", fill: "ui.gray.dark" }} />
       </StrictAspectRatio>
       <LazyImage
-        alt={t("bookCover.coverOfBook") + `${book.title}`}
+        alt={t("bookCover.coverOfBook", { title: book.title })}
         src={imageUrl}
         onError={handleError}
         onLoad={handleLoad}

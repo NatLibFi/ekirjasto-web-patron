@@ -54,7 +54,7 @@ const defaultTranslationNamespace = "translations";
 const defaultTranslationValue = "";
 
 // define the input file patterns to search for translation keys
-// We include all .tsx and .jsx files in the components and pages directories
+// We include TypeScript and JSX files in the application source directories
 const inputFiles = ["src/{components,hooks,pages,utils,auth}/**/*.{ts,tsx,jsx}"];
 
 // define the output path to public/locales directory,

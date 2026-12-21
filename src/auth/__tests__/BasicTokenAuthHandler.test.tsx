@@ -35,7 +35,7 @@ test("displays form", async () => {
   const pin = await screen.findByLabelText("Pin input");
   expect(barcode).toBeInTheDocument();
   expect(pin).toBeInTheDocument();
-  expect(screen.getByRole("button", { name: "Login" })).toBeInTheDocument();
+  expect(screen.getByRole("button", { name: "Sign in" })).toBeInTheDocument();
 
   await user.type(barcode, "1234");
   await user.type(pin, "pinpin");
@@ -105,7 +105,7 @@ test("submit by clicking login button", async () => {
   const pin = await screen.findByLabelText("Pin input");
   await user.type(barcode, "1234");
   await user.type(pin, "pinpin");
-  const loginButton = screen.getByRole("button", { name: "Login" });
+  const loginButton = screen.getByRole("button", { name: "Sign in" });
   await user.click(loginButton);
 
   const basicToken = generateCredentials("1234", "pinpin");

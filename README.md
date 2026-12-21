@@ -178,7 +178,7 @@ The E-kirjasto application utilizes the following packages for internationalizat
 - **next-i18next**: a plugin for Next.js that integrates i18next for server-side translations
 - **react-i18next**: React bindings for i18next (peer dependency required by next-i18next)
 - **i18next-cli** a command-line tool for managing translations (development dependency)
-- **eslint-plugin-18next** ESLint plugin that warns about hardcoded strings (development dependency)
+- **eslint-plugin-i18next** ESLint plugin that warns about hardcoded strings (development dependency)
 
 ### Configuration files
 
@@ -189,7 +189,8 @@ This file contains the configuration for the `next-i18next` library, which manag
 Key settings:
 
 - **Supported languages**: Finnish (`fi`), Swedish (`sv`) and English (`en`).
-- **Default language**: Finnish (`fi`) is the default and fallback language
+- **Default language**: Finnish (`fi`) is the application’s default language
+- **Fallback language**: English (`en`) is used when a translation is missing
 - **Namespaces**: The default namespace is set to `translations`, which contains all translation keys
 - **Translation files path**: Translation files are stored in the `public/locales` directory
 
@@ -199,7 +200,7 @@ This file configures the `i18next-cli` for extracting translation keys from the 
 
 Key settings:
 
-- **Input files**: The configuration specifies that `.tsx` and `.jsx` files in the `src/components` and `src/pages` directories should be scanned for translation keys
+- **Input files**: The configuration scans `.ts`, `.tsx` and `.jsx` files in the `src/components`, `src/hooks`, `src/pages`, `src/utils` and `src/auth` directories for translation keys
 - **Output path**: Extracted translation files are saved in the `public/locales` directory, organized by language and namespace
 - **Commands**: Use the following scripts to manage translations:
   - `translations:status` Overview of project translations
