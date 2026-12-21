@@ -81,7 +81,7 @@ test("shows only the requested footer links", () => {
   const utils = render(<Footer />);
   const links = utils.getAllByRole("link");
 
-  expect(links).toHaveLength(10);
+  expect(links).toHaveLength(11);
   expect(
     utils.queryByRole("link", { name: /municipalities participating/i })
   ).not.toBeInTheDocument();
