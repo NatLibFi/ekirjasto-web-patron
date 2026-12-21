@@ -40,7 +40,7 @@ const BookCard = React.forwardRef<
     >
       <Link
         bookUrl={book.url}
-        aria-label={t("bookCard.view") + `${book.title}`}
+        aria-label={t("bookCard.view", { title: book.title })}
         sx={{ "&:hover": { textDecoration: "none" } }}
       >
         <BookCover book={book} showMedium={APP_CONFIG.showMedium} />

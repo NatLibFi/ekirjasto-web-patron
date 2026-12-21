@@ -38,7 +38,7 @@ test("displays form", async () => {
   const pin = await screen.findByLabelText("Pin input");
   expect(barcode).toBeInTheDocument();
   expect(pin).toBeInTheDocument();
-  expect(screen.getByRole("button", { name: "Login" })).toBeInTheDocument();
+  expect(screen.getByRole("button", { name: "Sign in" })).toBeInTheDocument();
 
   await user.type(barcode, "1234");
   await user.type(pin, "pinpin");
@@ -85,7 +85,7 @@ test("submit by clicking login button", async () => {
   const pin = await screen.findByLabelText("Pin input");
   await user.type(barcode, "1234");
   await user.type(pin, "pinpin");
-  const loginButton = screen.getByRole("button", { name: "Login" });
+  const loginButton = screen.getByRole("button", { name: "Sign in" });
   await user.click(loginButton);
 
   const token = generateCredentials("1234", "pinpin");
@@ -129,7 +129,7 @@ test("displays client error when inputs are unfilled", async () => {
   const { user } = setup(<BasicAuthHandler method={method} />);
 
   // don't fill form, but click login
-  const loginButton = screen.getByRole("button", { name: "Login" });
+  const loginButton = screen.getByRole("button", { name: "Sign in" });
   await user.click(loginButton);
 
   // assert
@@ -217,7 +217,7 @@ test("submits with no password input", async () => {
   // act
   const barcode = await screen.findByLabelText("Barcode input");
   await user.type(barcode, "1234");
-  const loginButton = await screen.findByRole("button", { name: "Login" });
+  const loginButton = await screen.findByRole("button", { name: "Sign in" });
   await user.click(loginButton);
 
   const token = generateCredentials("1234");

@@ -17,6 +17,7 @@ import { ServerError } from "errors";
 import { Keyboard } from "types/opds1";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faEye, faEyeSlash } from "@fortawesome/free-solid-svg-icons";
+import { useTranslation } from "next-i18next";
 
 type FormData = {
   [key: string]: string;
@@ -29,6 +30,7 @@ const BasicAuthHandler: React.FC<{
   method: ClientBasicMethod;
 }> = ({ method }) => {
   const { signIn, error, isLoading } = useUser();
+  const { t } = useTranslation();
   const {
     register,
     handleSubmit,
@@ -114,9 +116,9 @@ const BasicAuthHandler: React.FC<{
           ...modalButtonStyles
         }}
         loading={isLoading}
-        loadingText="Signing in..."
+        loadingText={t("loginWrapper.loggingIn")}
       >
-        Login
+        {t("loginWrapper.title")}
       </Button>
     </form>
   );

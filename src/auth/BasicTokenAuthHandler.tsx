@@ -19,6 +19,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faEye, faEyeSlash } from "@fortawesome/free-solid-svg-icons";
 import { fetchAuthToken } from "auth/fetch";
 import { addHours } from "date-fns";
+import { useTranslation } from "next-i18next";
 
 type FormData = {
   [key: string]: string;
@@ -31,6 +32,7 @@ const BasicTokenAuthHandler: React.FC<{
   method: ClientBasicTokenMethod;
 }> = ({ method }) => {
   const { signIn, error, isLoading } = useUser();
+  const { t } = useTranslation();
   const {
     register,
     handleSubmit,
@@ -142,9 +144,9 @@ const BasicTokenAuthHandler: React.FC<{
           ...modalButtonStyles
         }}
         loading={isLoading}
-        loadingText="Signing in..."
+        loadingText={t("loginWrapper.loggingIn")}
       >
-        Login
+        {t("loginWrapper.title")}
       </Button>
     </form>
   );

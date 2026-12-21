@@ -48,20 +48,18 @@ const BetaBanner = (): React.ReactElement => {
   const infoAudiobooksText = t("betaBanner.infoAudiobooks");
 
   const ekirjastoText = t("betaBanner.infoEkirjasto");
-  const ariaLabelForInfoEkirjasto =
-    t("betaBanner.infoEkirjasto") + " " + t("externalLink.opensInNewTab");
+  const ariaLabelForInfoEkirjasto = t(
+    "betaBanner.infoEkirjastoWithExternalLink"
+  );
 
   const webText = t("betaBanner.infoWeb");
-  const ariaLabelForInfoWeb =
-    t("betaBanner.infoWeb") + " " + t("externalLink.opensInNewTab");
+  const ariaLabelForInfoWeb = t("betaBanner.infoWebWithExternalLink");
 
   const androidText = t("betaBanner.infoAndroid");
-  const ariaLabelForInfoAndroid =
-    t("betaBanner.infoAndroid") + " " + t("externalLink.opensInNewTab");
+  const ariaLabelForInfoAndroid = t("betaBanner.infoAndroidWithExternalLink");
 
   const iosText = t("betaBanner.infoIos");
-  const ariaLabelForInfoIos =
-    t("betaBanner.infoIos") + " " + t("externalLink.opensInNewTab");
+  const ariaLabelForInfoIos = t("betaBanner.infoIosWithExternalLink");
 
   // define external link url for E-kirjasto info
   const hrefForInfoEkirjasto = t("betaBanner.hrefInfoEkirjasto");

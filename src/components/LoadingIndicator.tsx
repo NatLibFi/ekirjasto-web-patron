@@ -16,8 +16,16 @@ const LoadingIndicator = ({
   return <StrictSpinner color={color} {...props} />;
 };
 
-export const PageLoader = (): React.ReactElement => {
+const TranslatedLoadingLabel = (): React.ReactElement => {
   const { t } = useTranslation();
+  return <H2 sx={{ fontSize: 2 }}>{t("loadingIndicator.loading")}</H2>;
+};
+
+export const PageLoader = ({
+  showLabel = true
+}: {
+  showLabel?: boolean;
+}): React.ReactElement => {
   return (
     <div
       sx={{
@@ -29,7 +37,7 @@ export const PageLoader = (): React.ReactElement => {
       }}
     >
       <LoadingIndicator />
-      <H2 sx={{ fontSize: 2 }}>{t("loadingIndicator.loading")}</H2>
+      {showLabel && <TranslatedLoadingLabel />}
     </div>
   );
 };
