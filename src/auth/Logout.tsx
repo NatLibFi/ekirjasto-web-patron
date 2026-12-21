@@ -97,8 +97,15 @@ export default function Logout(): React.ReactElement {
         secure: true
       });
 
-      signOut();
-      window.location.href = urlWithRedirect;
+      const finishLogout = async () => {
+        try {
+          await fetch("/api/authsession", { method: "DELETE" });
+        } finally {
+          signOut();
+          window.location.href = urlWithRedirect;
+        }
+      };
+      void finishLogout();
     }
   }, [signOut, urlWithRedirect, ekirjastoToken]);
 

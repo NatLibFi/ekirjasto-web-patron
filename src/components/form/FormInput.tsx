@@ -9,6 +9,7 @@ import TextInput from "../TextInput";
 type FormInputProps = React.InputHTMLAttributes<HTMLInputElement> & {
   name: string;
   label: string;
+  helpText?: string;
   error?: string;
   required?: boolean;
   endIcon?: React.ReactNode;
@@ -20,7 +21,19 @@ const END_ICON_WIDTH = 40;
  * labels and uses the base TextInput component
  */
 const FormInput = React.forwardRef<HTMLInputElement, FormInputProps>(
-  ({ type = "text", label, name, error, required, endIcon, ...props }, ref) => {
+  (
+    {
+      type = "text",
+      label,
+      name,
+      error,
+      required,
+      endIcon,
+      helpText,
+      ...props
+    },
+    ref
+  ) => {
     const describedById = `${name}-errors`;
     return (
       <div role="group" sx={{ mb: 2 }}>
@@ -57,6 +70,12 @@ const FormInput = React.forwardRef<HTMLInputElement, FormInputProps>(
             </div>
           )}
         </div>
+
+        {helpText && (
+          <span id={`${name}-help`} sx={{ display: "block", mt: 1 }}>
+            {helpText}
+          </span>
+        )}
 
         {error && (
           <span

@@ -12,6 +12,10 @@ import useUser from "components/context/UserContext";
 import { PageLoader } from "components/LoadingIndicator";
 import AuthProtectedRoute from "auth/AuthProtectedRoute";
 import { useTranslation } from "next-i18next";
+import Select from "components/Select";
+import FormLabel from "components/form/FormLabel";
+
+type MyBooksSection = "loans" | "holds" | "favorites";
 
 const availableUntil = (book: AnyBook) =>
   book.availability?.until ? new Date(book.availability.until) : "NaN";
@@ -43,8 +47,21 @@ function compareTitles(a: AnyBook, b: AnyBook): 0 | -1 | 1 {
 export const MyBooks = (): React.ReactElement => {
   const { t } = useTranslation();
   const { loans, selected, isLoading } = useUser();
-  const sortedBooks = loans ? sortBooksByLoanExpirationDate(loans) : [];
-  const noBooks = sortedBooks.length === 0;
+  const [activeSection, setActiveSection] = React.useState<MyBooksSection>(
+    "loans"
+  );
+  const holds =
+    loans?.filter(
+      book => book.status === "reserved" || book.status === "on-hold"
+    ) ?? [];
+  const loanBooks =
+    loans?.filter(
+      book => book.status !== "reserved" && book.status !== "on-hold"
+    ) ?? [];
+  const sortedLoanBooks = sortBooksByLoanExpirationDate(loanBooks);
+  const sortedHolds = sortBooksByLoanExpirationDate(holds);
+  const noLoans = sortedLoanBooks.length === 0;
+  const noHolds = sortedHolds.length === 0;
   const selectedBooksArray = selected ?? [];
   const noSelectedBooks = selectedBooksArray.length === 0;
 
@@ -56,25 +73,53 @@ export const MyBooks = (): React.ReactElement => {
         </Head>
 
         <BreadcrumbBar currentLocation={t("myBooks.breadcrumb")} />
-        <PageTitle>{t("myBooks.loansAndHoldsTitle")}</PageTitle>
-        {noBooks && isLoading ? (
-          <PageLoader />
-        ) : noBooks ? (
-          <EmptyLoansAndHolds />
-        ) : (
-          <LoansContent books={sortedBooks} />
-        )}
-      </div>
-
-      <div sx={{ flex: 1, pb: 4 }}>
-        <PageTitle>{t("myBooks.favoritesTitle")}</PageTitle>
-        {noSelectedBooks && isLoading ? (
-          <PageLoader />
-        ) : noSelectedBooks ? (
-          <EmptySelected />
-        ) : (
-          <SelectedBooksContent books={selectedBooksArray} />
-        )}
+        <PageTitle>
+          {activeSection === "loans"
+            ? t("myBooks.loansTitle")
+            : activeSection === "holds"
+            ? t("myBooks.holdsTitle")
+            : t("myBooks.favoritesTitle")}
+        </PageTitle>
+        <div sx={{ px: [3, 5], mb: 3, maxWidth: 420 }}>
+          <FormLabel htmlFor="my-books-section-select" sx={{ mb: 1 }}>
+            {t("myBooks.sectionSelectorLabel")}
+          </FormLabel>
+          <Select
+            id="my-books-section-select"
+            value={activeSection}
+            onChange={event =>
+              setActiveSection(event.currentTarget.value as MyBooksSection)
+            }
+          >
+            <option value="loans">{t("myBooks.loansTitle")}</option>
+            <option value="holds">{t("myBooks.holdsTitle")}</option>
+            <option value="favorites">{t("myBooks.favoritesTitle")}</option>
+          </Select>
+        </div>
+        {activeSection === "loans" &&
+          (noLoans && isLoading ? (
+            <PageLoader />
+          ) : noLoans ? (
+            <EmptySection message={t("myBooks.emptyLoans")} />
+          ) : (
+            <LoansContent books={sortedLoanBooks} />
+          ))}
+        {activeSection === "holds" &&
+          (noHolds && isLoading ? (
+            <PageLoader />
+          ) : noHolds ? (
+            <EmptySection message={t("myBooks.emptyHolds")} />
+          ) : (
+            <LoansContent books={sortedHolds} />
+          ))}
+        {activeSection === "favorites" &&
+          (noSelectedBooks && isLoading ? (
+            <PageLoader />
+          ) : noSelectedBooks ? (
+            <EmptySelected />
+          ) : (
+            <SelectedBooksContent books={selectedBooksArray} />
+          ))}
       </div>
     </AuthProtectedRoute>
   );
@@ -104,8 +149,7 @@ const SelectedBooksContent = ({
   );
 };
 
-const EmptyLoansAndHolds = () => {
-  const { t } = useTranslation();
+const EmptySection: React.FC<{ message: string }> = ({ message }) => {
   return (
     <>
       <div
@@ -117,7 +161,7 @@ const EmptyLoansAndHolds = () => {
           px: [3, 5]
         }}
       >
-        <H3>{t("myBooks.emptyLoansAndHolds")}</H3>
+        <H3>{message}</H3>
       </div>
     </>
   );
