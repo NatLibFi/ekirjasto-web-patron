@@ -149,7 +149,7 @@ const SelectedBooksContent = ({
   );
 };
 
-const EmptySection: React.FC<{ message: string }> = ({ message }) => {
+const EmptySection = ({ message }: { message: string }): React.ReactElement => {
   return (
     <>
       <div
