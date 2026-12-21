@@ -116,7 +116,7 @@ const extractConfig = {
   primaryLanguage,
   removeUnusedKeys: false, // do not change!
   secondaryLanguages,
-  sort: "locize"
+  sort: "locize" as const
 };
 
 // create configuration object for i18next-cli
