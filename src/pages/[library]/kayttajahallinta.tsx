@@ -12,8 +12,11 @@ import PageTitle from "components/PageTitle";
 import { PasskeyCreate } from "auth/PasskeyCreate";
 import Button from "components/Button";
 import FormInput from "components/form/FormInput";
+import asStrictComponentType from "utils/asStrictComponentType";
 import Select from "components/Select";
 import { useRouter } from "next/router";
+
+const StrictFormInput = asStrictComponentType(FormInput);
 
 type Dependent = {
   index: number;
@@ -226,7 +229,7 @@ const SettingsPage: NextPage<AppProps> = ({ library, error }) => {
                     ))}
                   </Select>
                 </div>
-                <FormInput
+                <StrictFormInput
                   name="dependent-invite-email"
                   label={t("settingsPage.inviteEmailLabel")}
                   helpText={t("settingsPage.inviteEmailHelp")}
