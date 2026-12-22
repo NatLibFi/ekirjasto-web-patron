@@ -2,6 +2,7 @@ import * as React from "react";
 import { render, fixtures } from "test-utils";
 import { MyBooks } from "../MyBooks";
 import { FulfillableBook } from "interfaces";
+import { fireEvent } from "@testing-library/react";
 
 test("shows message and button when not authenticated", () => {
   const utils = render(<MyBooks />);
@@ -23,11 +24,7 @@ test("displays empty state when empty and signed in", async () => {
     utils.queryByText("You need to be signed in to view this page.")
   ).not.toBeInTheDocument();
 
-  expect(
-    utils.getByText(
-      "Your books will show up here when you have any loaned or on hold."
-    )
-  ).toBeInTheDocument();
+  expect(utils.getByText("You have no active loans.")).toBeInTheDocument();
 });
 
 const books: FulfillableBook[] = [
@@ -83,11 +80,7 @@ test("displays loaned or reserved books when signed in with data", async () => {
     utils.queryByText("You need to be signed in to view this page.")
   ).not.toBeInTheDocument();
 
-  expect(
-    utils.queryByText(
-      "Your books will show up here when you have any loaned or on hold."
-    )
-  ).toBeFalsy();
+  expect(utils.queryByText("You have no active loans.")).toBeFalsy();
 
   expect(utils.getByText("Book 0 author")).toBeInTheDocument();
 });
@@ -115,6 +108,10 @@ test("displays selected books when signed in with data", async () => {
       selected: books,
       isLoading: false
     }
+  });
+
+  fireEvent.change(utils.getByLabelText("Show"), {
+    target: { value: "favorites" }
   });
 
   expect(utils.getByText(fixtures.makeBook(0).title)).toBeInTheDocument();

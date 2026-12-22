@@ -86,6 +86,12 @@ const Footer: React.FC<{ className?: string }> = ({ className }) => {
               {t("footer.faq")}
             </FooterExternalLink>
           </ListItem>
+
+          <ListItem>
+            <FooterInternalLink href={`/${library.slug}/kayttajahallinta`}>
+              {t("footer.childrenElibrary")}
+            </FooterInternalLink>
+          </ListItem>
         </FooterList>
       </div>
 
@@ -138,5 +144,15 @@ const FooterExternalLink: React.FC<React.HTMLProps<HTMLAnchorElement>> = ({
     </ExternalLink>
   );
 };
+
+const FooterInternalLink: React.FC<React.HTMLProps<HTMLAnchorElement>> = ({
+  children,
+  className,
+  ...props
+}) => (
+  <a sx={{ color: "ui.black" }} className={className} {...props}>
+    {children}
+  </a>
+);
 
 export default Footer;

@@ -19,7 +19,8 @@ export type UserState = {
   status: Status;
   isAuthenticated: boolean;
   isLoading: boolean;
-  refetchLoans: () => void;
+  refetchLoans: () => any;
+  refetchSelected: () => any;
   signIn: (
     token: string,
     method: AppAuthMethod,
@@ -247,6 +248,10 @@ export const UserProvider = ({ children }: UserProviderProps) => {
     }
   }
 
+  function refetchSelected() {
+    return mutateSelected();
+  }
+
   /**
    * We should only ever be in one of these three states.
    */
@@ -267,6 +272,7 @@ export const UserProvider = ({ children }: UserProviderProps) => {
     selected: isAuthenticated ? selectedData ?? [] : undefined,
     recentlyRevokedBooks,
     refetchLoans: mutate,
+    refetchSelected,
     signIn,
     signOut,
     getEkirjastoToken,

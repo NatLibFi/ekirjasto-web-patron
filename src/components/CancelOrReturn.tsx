@@ -22,7 +22,7 @@ const CancelOrReturn = ({
   url: string | null;
   id: string;
 }): React.ReactElement | null => {
-  const { token, setBook } = useUser();
+  const { token, setBook, refetchLoans } = useUser();
   const { catalogUrl } = useLibraryContext();
   const [loading, setLoading] = React.useState(false);
   const { error, handleError, setErrorString, clearError } = useError();
@@ -39,6 +39,7 @@ const CancelOrReturn = ({
     try {
       const newBook = await fetchBook(revokeUrl, catalogUrl, token, locale);
       setBook(newBook, id);
+      await refetchLoans();
     } catch (e) {
       handleError(e);
     }
