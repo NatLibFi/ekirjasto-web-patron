@@ -102,8 +102,7 @@ const ignoredAttributes = [
 // - removeUnusedKeys: false => we should only remove keys manually
 //   from translation.json files, so no automatic purging
 //   during extraction to prevent key loss
-// - sort: "locize" => translation keys use stable UTF-16 code-unit order
-//    in translation.json files after extraction, independent of host locale
+// - sort: true => translation keys use the extractor's default sorting
 const extractConfig = {
   defaultNS: defaultTranslationNamespace,
   defaultValue: defaultTranslationValue,
@@ -116,7 +115,7 @@ const extractConfig = {
   primaryLanguage,
   removeUnusedKeys: false, // do not change!
   secondaryLanguages,
-  sort: "locize" as const
+  sort: true
 };
 
 // create configuration object for i18next-cli
