@@ -19,8 +19,8 @@ export type UserState = {
   status: Status;
   isAuthenticated: boolean;
   isLoading: boolean;
-  refetchLoans: () => void;
-  refetchSelected: () => Promise<any>;
+  refetchLoans: () => any;
+  refetchSelected: () => any;
   signIn: (
     token: string,
     method: AppAuthMethod,
