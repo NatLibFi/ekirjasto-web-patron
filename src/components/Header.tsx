@@ -102,6 +102,25 @@ const HeaderLinks = ({
         </StrictAnchorButton>
       ))}
 
+      {library && (
+        <>
+          <AnchorButton
+            variant="ghost"
+            color="ui.black"
+            href={`/${library.slug}/news`}
+          >
+            {t("header.labelForNewsButton")}
+          </AnchorButton>
+          <AnchorButton
+            variant="ghost"
+            color="ui.black"
+            href={`/${library.slug}/faq`}
+          >
+            {t("header.labelForFaqButton")}
+          </AnchorButton>
+        </>
+      )}
+
       <NavButton
         variant="ghost"
         color="ui.black"
