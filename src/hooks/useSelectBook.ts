@@ -33,7 +33,7 @@ interface UseSelectBookResult {
  * @returns useSelectBookResult - Object containing loading state, error, and toggleSelection function
  */
 export default function useSelectBook(): UseSelectBookResult {
-  const { token, setSelected } = useUser();
+  const { token, setSelected, refetchSelected } = useUser();
   const [isLoading, setIsLoading] = useState(false);
   const { error, handleError, setErrorString, clearError } = useError();
   const { t } = useTranslation();
@@ -92,6 +92,7 @@ export default function useSelectBook(): UseSelectBookResult {
       // Update the user context's selected books list
       if (currentlySelected) {
         setSelected(book, book.id); // remove
+        await refetchSelected();
       } else {
         setSelected(book); // add
       }
