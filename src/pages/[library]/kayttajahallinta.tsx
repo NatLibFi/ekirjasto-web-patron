@@ -193,9 +193,11 @@ const SettingsPage: NextPage<AppProps> = ({ library, error }) => {
                     ? t("settingsPage.loadingDependents")
                     : t("settingsPage.fetchDependents")}
                 </Button>
-                {(dependentsError ||
-                  (dependentsFetched && dependents.length === 0)) && (
+                {dependentsError && (
                   <p role="alert">{t("settingsPage.dependentsFetchError")}</p>
+                )}
+                {dependentsFetched && dependents.length === 0 && (
+                  <p role="status">{t("settingsPage.noDependentsFound")}</p>
                 )}
                 <div sx={{ my: 3 }}>
                   <label
@@ -218,7 +220,7 @@ const SettingsPage: NextPage<AppProps> = ({ library, error }) => {
                     <option value="">
                       {dependents.length === 0
                         ? dependentsFetched
-                          ? t("settingsPage.dependentsFetchError")
+                          ? t("settingsPage.noDependentsFound")
                           : t("settingsPage.noDependentsLoaded")
                         : t("settingsPage.selectDependent")}
                     </option>
